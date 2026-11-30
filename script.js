@@ -166,8 +166,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const pointerCards = document.querySelectorAll(
     '.hero-video-frame, .project-visual, .package-card, .project-info, ' +
-    '.skills-intro, .skill-content, .skill-label, .skill-cloud, .software-pill, ' +
-    '.skill-cloud span, .service-list > div, .stats-row > div, ' +
+    '.software-pill, .skill-cloud span, .service-list > div, .stats-row > div, ' +
     '.contact-cta, .round-link, .topbar nav a, .contact-links a'
   );
   pointerCards.forEach((card) => {
