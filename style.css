@@ -494,3 +494,26 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     will-change: auto;
   }
 }
+
+
+/* V14 — pointer response for the complete Built on craft / Skills section. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skills-intro,
+  .skill-content,
+  .skill-label,
+  .skill-cloud {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+    transition: transform 620ms cubic-bezier(.18,1.32,.32,1) !important;
+  }
+  .skills-intro.is-pointer-active,
+  .skill-content.is-pointer-active,
+  .skill-label.is-pointer-active,
+  .skill-cloud.is-pointer-active {
+    transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-3px) scale(1.008) !important;
+  }
+  .skills-intro.is-pointer-active h2 em { text-shadow: 0 8px 28px rgba(22,119,255,.18); }
+}
