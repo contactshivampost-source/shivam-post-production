@@ -568,3 +568,108 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   .cursor-dot, .cursor-ring { display: none !important; }
 }
 
+
+
+/* V22 — individual flowing light + soft pointer glow for Built on craft. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skills .software-pill,
+  .skills .skill-cloud > span,
+  .skills .service-list > div {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --skill-light-x: var(--pointer-x, 50%);
+    --skill-light-y: var(--pointer-y, 50%);
+    transition:
+      transform 560ms cubic-bezier(.18,1.32,.32,1),
+      border-color 420ms ease,
+      box-shadow 420ms ease,
+      color 360ms ease !important;
+  }
+
+  .skills .software-pill::before,
+  .skills .skill-cloud > span::before,
+  .skills .service-list > div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      150px circle at var(--skill-light-x) var(--skill-light-y),
+      rgba(88,151,255,.24),
+      rgba(116,177,255,.09) 42%,
+      transparent 76%
+    );
+    transition: opacity 360ms ease;
+  }
+
+  .skills .software-pill::after,
+  .skills .skill-cloud > span::after,
+  .skills .service-list > div::after {
+    content: "";
+    position: absolute;
+    top: -65%;
+    bottom: -65%;
+    left: -75%;
+    width: 42%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,.88), rgba(117,174,255,.22), transparent);
+    filter: blur(5px);
+    transform: skewX(-18deg);
+    animation: craftLightFlow 5.8s cubic-bezier(.45,0,.35,1) infinite;
+    animation-play-state: paused;
+  }
+
+  .skills .software-pill::after { animation-delay: -.4s; }
+  .skills .skill-cloud > span:nth-child(6n+1)::after { animation-delay: -1.1s; }
+  .skills .skill-cloud > span:nth-child(6n+2)::after { animation-delay: -2.0s; }
+  .skills .skill-cloud > span:nth-child(6n+3)::after { animation-delay: -2.9s; }
+  .skills .skill-cloud > span:nth-child(6n+4)::after { animation-delay: -3.8s; }
+  .skills .skill-cloud > span:nth-child(6n+5)::after { animation-delay: -4.7s; }
+  .skills .skill-cloud > span:nth-child(6n)::after { animation-delay: -5.5s; }
+  .skills .service-list > div:nth-child(6n+1)::after { animation-delay: -1.4s; }
+  .skills .service-list > div:nth-child(6n+2)::after { animation-delay: -2.2s; }
+  .skills .service-list > div:nth-child(6n+3)::after { animation-delay: -3.0s; }
+  .skills .service-list > div:nth-child(6n+4)::after { animation-delay: -3.8s; }
+  .skills .service-list > div:nth-child(6n+5)::after { animation-delay: -4.6s; }
+  .skills .service-list > div:nth-child(6n)::after { animation-delay: -5.4s; }
+
+  .skills .software-pill:hover::before,
+  .skills .skill-cloud > span:hover::before,
+  .skills .service-list > div:hover::before,
+  .skills .software-pill.is-pointer-active::before,
+  .skills .skill-cloud > span.is-pointer-active::before,
+  .skills .service-list > div.is-pointer-active::before {
+    opacity: 1;
+  }
+
+  .skills .software-pill:hover::after,
+  .skills .skill-cloud > span:hover::after,
+  .skills .service-list > div:hover::after,
+  .skills .software-pill.is-pointer-active::after,
+  .skills .skill-cloud > span.is-pointer-active::after,
+  .skills .service-list > div.is-pointer-active::after {
+    opacity: .9;
+    animation-play-state: running;
+  }
+
+  .skills .software-pill.is-pointer-active,
+  .skills .skill-cloud > span.is-pointer-active,
+  .skills .service-list > div.is-pointer-active {
+    box-shadow: 0 10px 28px rgba(46,105,190,.13), 0 0 0 1px rgba(88,151,255,.12);
+  }
+}
+@keyframes craftLightFlow {
+  0%, 18% { left: -75%; opacity: 0; }
+  28% { opacity: .62; }
+  72% { opacity: .72; }
+  100% { left: 145%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills .software-pill::after,
+  .skills .skill-cloud > span::after,
+  .skills .service-list > div::after { animation: none !important; }
+}
