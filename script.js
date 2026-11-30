@@ -204,36 +204,28 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
 // The hero showreel is embedded from the supplied YouTube URL in index.html.
 
 
-// V19 — section-aware dark-brown particle lettering + four-corner burst at page top.
+// V20 — dark particles magnetically stream from both sides into each section's text.
 (() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const canvas = document.createElement('canvas');
-  canvas.className = 'particle-type-vfx';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.insertBefore(canvas, document.body.firstChild);
-  const ctx = canvas.getContext('2d', { alpha: true });
-  const sample = document.createElement('canvas');
-  const sctx = sample.getContext('2d', { willReadFrequently: true });
-  if (!ctx || !sctx) return;
-
-  let w=0,h=0,dpr=1,targets=[],activeKey='',mode='text',lastChoose=0,burstStarted=0;
-  const count=Math.min(900,Math.max(420,Math.round(innerWidth*innerHeight/1350)));
+  const canvas=document.createElement('canvas');
+  canvas.className='particle-type-vfx';canvas.setAttribute('aria-hidden','true');
+  document.body.insertBefore(canvas,document.body.firstChild);
+  const ctx=canvas.getContext('2d',{alpha:true});
+  const sample=document.createElement('canvas');
+  const sctx=sample.getContext('2d',{willReadFrequently:true});
+  if(!ctx||!sctx)return;
+  let w=0,h=0,dpr=1,targets=[],activeKey='',mode='text',lastCheck=0,burstStarted=0;
+  const count=Math.min(720,Math.max(340,Math.round(innerWidth*innerHeight/1650)));
   const particles=Array.from({length:count},(_,i)=>({
-    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,
-    tx:innerWidth/2,ty:innerHeight/2,
-    size:.75+Math.random()*1.8,phase:Math.random()*Math.PI*2,
-    speed:.022+Math.random()*.04,seed:i,corner:i%4
+    x:Math.random()<.5?-30:innerWidth+30,y:Math.random()*innerHeight,
+    vx:0,vy:0,tx:innerWidth/2,ty:innerHeight/2,
+    size:.8+Math.random()*1.7,phase:Math.random()*Math.PI*2,
+    seed:i,side:i%2
   }));
   const sections=[
-    {key:'home',selector:'.hero-title',section:'#home'},
-    {key:'approach',selector:'.manifesto h2',section:'.manifesto'},
-    {key:'work',selector:'.work-heading h2',section:'#work'},
-    {key:'interlude',selector:'.interlude h2',section:'.interlude'},
-    {key:'about',selector:'.about-title h2',section:'#about'},
-    {key:'skills',selector:'.skills-intro h2',section:'#services'},
-    {key:'packages',selector:'.packages-head h2',section:'.packages'},
-    {key:'contact',selector:'.contact-title',section:'#contact'}
+    ['home','.hero-title'],['approach','.manifesto h2'],['work','.work-heading h2'],
+    ['interlude','.interlude h2'],['about','.about-title h2'],['skills','.skills-intro h2'],
+    ['packages','.packages-head h2'],['contact','.contact-title']
   ];
   function resize(){
     dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;
@@ -241,41 +233,35 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     canvas.style.width=w+'px';canvas.style.height=h+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  function pickVisibleSection(){
-    let best=null,bestScore=0;
-    sections.forEach(item=>{
-      const el=document.querySelector(item.selector);
-      if(!el)return;
+  function visibleHeading(){
+    let best=null,scoreMax=0;
+    sections.forEach(([key,selector])=>{
+      const el=document.querySelector(selector);if(!el)return;
       const r=el.getBoundingClientRect();
-      const visibleH=Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0));
-      const visibleW=Math.max(0,Math.min(r.right,w)-Math.max(r.left,0));
-      const centerDistance=Math.abs((r.top+r.bottom)/2-h*.48);
-      const score=visibleH*visibleW/(1+centerDistance*.018);
-      if(score>bestScore){bestScore=score;best={...item,el,r};}
+      const vh=Math.max(0,Math.min(r.bottom,h)-Math.max(r.top,0));
+      const vw=Math.max(0,Math.min(r.right,w)-Math.max(r.left,0));
+      const score=vh*vw/(1+Math.abs((r.top+r.bottom)/2-h*.48)*.02);
+      if(score>scoreMax){scoreMax=score;best={key,el,r};}
     });
-    return bestScore>900?best:null;
+    return scoreMax>1000?best:null;
   }
-  function formSection(item){
-    if(!item)return;
-    const el=item.el,r=el.getBoundingClientRect(),style=getComputedStyle(el);
-    const text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
+  function formText(item){
+    const {el,r}=item,text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim();
     if(!text)return;
-    const fontSize=Math.min(parseFloat(style.fontSize)||62,96);
-    const maxWidth=Math.min(w*.88,Math.max(r.width,260));
-    sample.width=Math.ceil(maxWidth);
-    sample.height=Math.ceil(Math.min(220,Math.max(84,r.height+34)));
+    const style=getComputedStyle(el),fontSize=Math.min(parseFloat(style.fontSize)||60,92);
+    const width=Math.min(w*.9,Math.max(r.width,260));
+    sample.width=Math.ceil(width);sample.height=Math.ceil(Math.min(210,Math.max(82,r.height+34)));
     sctx.clearRect(0,0,sample.width,sample.height);
     sctx.font='800 '+fontSize+'px '+style.fontFamily;
     sctx.textAlign='center';sctx.textBaseline='middle';sctx.fillStyle='#fff';
     const words=text.split(' ');let lines=[],line='';
     words.forEach(word=>{
       const test=line?line+' '+word:word;
-      if(sctx.measureText(test).width>maxWidth*.94&&line){lines.push(line);line=word;}
-      else line=test;
+      if(sctx.measureText(test).width>width*.94&&line){lines.push(line);line=word;}else line=test;
     });
     if(line)lines.push(line);
-    const lineH=Math.min(fontSize*1.04,sample.height/Math.max(1,lines.length));
-    lines.forEach((ln,i)=>sctx.fillText(ln,sample.width/2,sample.height/2+(i-(lines.length-1)/2)*lineH,maxWidth*.96));
+    const lh=Math.min(fontSize*1.04,sample.height/Math.max(1,lines.length));
+    lines.forEach((ln,i)=>sctx.fillText(ln,sample.width/2,sample.height/2+(i-(lines.length-1)/2)*lh,width*.96));
     const pixels=sctx.getImageData(0,0,sample.width,sample.height).data,spots=[];
     const step=fontSize>72?3:2;
     for(let y=0;y<sample.height;y+=step)for(let x=0;x<sample.width;x+=step)
@@ -283,74 +269,74 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     if(!spots.length)return;
     const cx=r.left+r.width/2,cy=r.top+r.height/2;
     targets=spots.map(p=>({x:cx+p.x-sample.width/2,y:cy+p.y-sample.height/2}));
-    particles.forEach((p,i)=>{const t=targets[(i*11)%targets.length];p.tx=t.x;p.ty=t.y;});
-    activeKey=item.key;mode='text';lastChoose=performance.now();
+    particles.forEach((p,i)=>{
+      const t=targets[(i*13)%targets.length];
+      p.tx=t.x;p.ty=t.y;
+      // Re-enter from alternating left/right edges to create a magnetic pull into the lettering.
+      p.x=p.side===0?-24-Math.random()*w*.12:w+24+Math.random()*w*.12;
+      p.y=Math.max(-20,Math.min(h+20,t.y+(Math.random()-.5)*h*.75));
+      p.vx=p.side===0?5+Math.random()*5:-(5+Math.random()*5);
+      p.vy=(t.y-p.y)*.018+(Math.random()-.5)*2;
+    });
+    activeKey=item.key;mode='text';
   }
-  function setCornerBurst(){
-    mode='burst';burstStarted=performance.now();activeKey='top-burst';
-    const centerX=w*.5,centerY=h*.48;
+  function cornerBurst(){
+    mode='burst';burstStarted=performance.now();activeKey='top-burst';targets=[];
     particles.forEach((p,i)=>{
       const corner=i%4;
-      const end=[
-        {x:8+Math.random()*w*.22,y:8+Math.random()*h*.18},
-        {x:w-8-Math.random()*w*.22,y:8+Math.random()*h*.18},
-        {x:8+Math.random()*w*.22,y:h-8-Math.random()*h*.18},
-        {x:w-8-Math.random()*w*.22,y:h-8-Math.random()*h*.18}
+      const dest=[
+        {x:4+Math.random()*w*.2,y:4+Math.random()*h*.18},
+        {x:w-4-Math.random()*w*.2,y:4+Math.random()*h*.18},
+        {x:4+Math.random()*w*.2,y:h-4-Math.random()*h*.18},
+        {x:w-4-Math.random()*w*.2,y:h-4-Math.random()*h*.18}
       ][corner];
-      p.tx=end.x;p.ty=end.y;
-      const dx=end.x-centerX,dy=end.y-centerY,len=Math.hypot(dx,dy)||1;
-      p.vx=dx/len*(7+Math.random()*8);
-      p.vy=dy/len*(7+Math.random()*8);
+      const dx=dest.x-w/2,dy=dest.y-h/2,len=Math.hypot(dx,dy)||1;
+      p.vx=dx/len*(12+Math.random()*10);p.vy=dy/len*(12+Math.random()*10);
+      p.tx=dest.x;p.ty=dest.y;
     });
   }
-  function chooseMode(){
-    if(window.scrollY<45){
-      if(mode!=='burst')setCornerBurst();
-      return;
-    }
-    const chosen=pickVisibleSection();
-    if(chosen&&chosen.key!==activeKey)formSection(chosen);
+  function updateMode(){
+    if(scrollY<45){if(mode!=='burst')cornerBurst();return;}
+    const item=visibleHeading();
+    if(item&&item.key!==activeKey)formText(item);
   }
-  function draw(now){
-    requestAnimationFrame(draw);
-    if(now-lastChoose>360){chooseMode();lastChoose=now;}
-    ctx.clearRect(0,0,w,h);
-    const burst=mode==='burst';
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(now-lastCheck>220){updateMode();lastCheck=now;}
+    ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
     particles.forEach((p,i)=>{
-      const target=targets.length&&!burst?targets[(i*11)%targets.length]:null;
-      if(burst){
+      if(mode==='burst'){
         const age=now-burstStarted;
-        p.vx*=.985;p.vy*=.985;
+        p.vx*=.982;p.vy*=.982;p.x+=p.vx;p.y+=p.vy;
+        if(age>700){p.x+=(p.tx-p.x)*.012;p.y+=(p.ty-p.y)*.012;}
+      }else{
+        const dx=p.tx-p.x,dy=p.ty-p.y;
+        // Fast but damped spring: magnetic attraction with no jittery snapping.
+        p.vx+=dx*.026;p.vy+=dy*.026;
+        p.vx*=.82;p.vy*=.82;
+        const max=13,spd=Math.hypot(p.vx,p.vy);
+        if(spd>max){p.vx=p.vx/spd*max;p.vy=p.vy/spd*max;}
         p.x+=p.vx;p.y+=p.vy;
-        if(age>900){
-          p.x+=(p.tx-p.x)*.018;p.y+=(p.ty-p.y)*.018;
+        // Tiny magnetic shimmer around the glyph positions once particles settle.
+        if(Math.abs(dx)+Math.abs(dy)<18){
+          p.x+=Math.sin(now*.0022+p.seed)*.12;
+          p.y+=Math.cos(now*.002+p.seed)*.12;
         }
-      }else if(target){
-        p.vx+=(target.x-p.x)*p.speed*.9;
-        p.vy+=(target.y-p.y)*p.speed*.9;
-        p.vx+=(Math.random()-.5)*.09;p.vy+=(Math.random()-.5)*.09;
-        p.vx*=.91;p.vy*=.91;
-        p.x+=p.vx;p.y+=p.vy;
       }
-      const shimmer=.66+.34*(.5+.5*Math.sin(now*.004+p.phase));
-      const radius=p.size*(burst?1.05:1.22);
+      const pulse=.72+.28*(.5+.5*Math.sin(now*.004+p.phase));
+      const rad=p.size*(mode==='burst'?1.1:1.18);
       ctx.beginPath();
-      ctx.fillStyle='rgba(67,34,15,'+(shimmer*(burst?.9:.84))+')';
-      ctx.shadowColor='rgba(74,38,16,.95)';
-      ctx.shadowBlur=burst?10:14;
-      ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();
-      if((burst&&i%2===0)||(!burst&&i%5===0)){
-        ctx.beginPath();
-        ctx.strokeStyle='rgba(82,43,19,'+(shimmer*(burst?.48:.25))+')';
-        ctx.lineWidth=burst?1.15:.8;
-        ctx.moveTo(p.x-p.vx*(burst?3.8:2.3),p.y-p.vy*(burst?3.8:2.3));
-        ctx.lineTo(p.x,p.y);ctx.stroke();
+      ctx.fillStyle='rgba(48,23,10,'+(pulse*.92)+')';
+      ctx.shadowColor='rgba(58,28,12,.95)';ctx.shadowBlur=mode==='burst'?9:11;
+      ctx.arc(p.x,p.y,rad,0,Math.PI*2);ctx.fill();
+      if(i%3===0){
+        ctx.beginPath();ctx.strokeStyle='rgba(65,31,13,'+(pulse*(mode==='burst'?.42:.3))+')';
+        ctx.lineWidth=.85;ctx.moveTo(p.x-p.vx*1.9,p.y-p.vy*1.9);ctx.lineTo(p.x,p.y);ctx.stroke();
       }
     });
     ctx.shadowBlur=0;
   }
-  resize();
-  window.addEventListener('resize',resize,{passive:true});
-  window.addEventListener('scroll',()=>{lastChoose=0;},{passive:true});
-  draw(0);
+  resize();window.addEventListener('resize',resize,{passive:true});
+  window.addEventListener('scroll',()=>{lastCheck=0;},{passive:true});
+  frame(0);
 })();
