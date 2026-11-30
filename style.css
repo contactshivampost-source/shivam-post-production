@@ -568,26 +568,3 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   .cursor-dot, .cursor-ring { display: none !important; }
 }
 
-
-/* V20 — dark espresso particle glyphs and silky magnetic trails. */
-body { isolation: isolate; }
-body > .ambient-particles {
-  opacity: .78;
-  background-image:
-    radial-gradient(circle, rgba(48,23,10,.88) 0 1.4px, rgba(58,28,12,.2) 2px, transparent 5px),
-    radial-gradient(circle, rgba(67,32,14,.86) 0 1.8px, rgba(82,42,19,.16) 2.8px, transparent 6px),
-    radial-gradient(circle, rgba(39,18,8,.72) 0 1.2px, transparent 4px),
-    radial-gradient(circle, rgba(83,43,19,.82) 0 1.5px, rgba(72,34,13,.16) 2.5px, transparent 5.5px);
-  background-size: 143px 151px, 193px 181px, 239px 211px, 177px 229px;
-  animation: ambientDroplets 12s linear infinite;
-  filter: drop-shadow(0 0 5px rgba(54,25,10,.32));
-}
-body > .particle-type-vfx {
-  z-index: 2;
-  opacity: .96;
-  mix-blend-mode: multiply;
-}
-@media (prefers-reduced-motion: reduce) {
-  body > .ambient-particles { animation: none; }
-  body > .particle-type-vfx { display: none; }
-}
