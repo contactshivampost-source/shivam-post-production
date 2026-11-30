@@ -5,7 +5,7 @@ const PROJECTS = {
   podcast: { title: "Podcast Editing", description: "A polished conversation edit with clean pacing and audio. Add your final video URL in script.js when ready.", url: "" },
   talkinghead: { title: "Talking-Head Editing", description: "Creator-focused editing with clear structure and supporting motion. Add your final video URL in script.js when ready.", url: "" }
 };
-const SOCIALS = { Instagram: "", YouTube: "", GitHub: "" };
+const SOCIALS = { Instagram: "", YouTube: "", LinkedIn: "" };
 
 
 // Add subtle staggered reveal to repeating rows that should enter one after another.
@@ -132,15 +132,34 @@ document.querySelectorAll("[data-social]").forEach(link => {
 // Mobile navigation
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".topbar nav");
+const closeMobileMenu = () => {
+  nav.style.display = "none";
+  menuToggle.setAttribute("aria-expanded", "false");
+};
 menuToggle.addEventListener("click", () => {
-  const open = nav.style.display === "flex";
-  nav.style.display = open ? "" : "flex";
-  nav.style.flexDirection = "column";
-  nav.style.alignItems = "flex-start";
+  const open = menuToggle.getAttribute("aria-expanded") === "true";
+  if (open) {
+    closeMobileMenu();
+  } else {
+    nav.style.display = "flex";
+    nav.style.flexDirection = "column";
+    nav.style.alignItems = "flex-start";
+    menuToggle.setAttribute("aria-expanded", "true");
+  }
 });
 nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-  if (innerWidth <= 800) nav.style.display = "none";
+  if (innerWidth <= 800) closeMobileMenu();
 }));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && innerWidth <= 800 &&
+      menuToggle.getAttribute("aria-expanded") === "true") closeMobileMenu();
+});
+window.addEventListener("resize", () => {
+  if (innerWidth > 800) {
+    nav.style.display = "";
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+});
 
 // Optional soft interaction tick. Browsers require a user gesture; no sound plays until first interaction.
 let audioCtx;
