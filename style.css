@@ -50,7 +50,7 @@
 }
 
 
-/* V7 — restrained Apple-style pointer response across every main card */
+/* Apple-style pointer response for main cards. */
 .hero-video-frame,
 .project-visual,
 .package-card {
@@ -158,7 +158,7 @@
 .hero-video-frame:hover::after { opacity: 1; }
 
 
-/* V10 — clean edge-to-edge YouTube showreel embed. */
+/* Responsive YouTube showreel player. */
 .custom-player.youtube-player {
   position: relative;
   width: 100%;
@@ -186,7 +186,7 @@
 }
 
 
-/* V9 — premium ambient light, orbital card rims, deeper pointer response and refined type */
+/* Ambient light, card rims and typography polish. */
 :root {
   --v9-ink: #101725;
   --v9-muted: #68758a;
@@ -384,7 +384,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   min-height: 0 !important;
   aspect-ratio: 16 / 9 !important;
 }
-/* V13 — refined Apple-like pointer tilt and springy return across interactive objects. */
+/* Pointer movement and spring response for interactive elements. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .hero-video-frame,
   .project-visual,
@@ -454,7 +454,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     will-change: auto;
   }
 }
-/* V15 — visible animated cursor halo that follows the mouse point. */
+/* Custom cursor halo. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cursor-dot {
     display: block !important;
@@ -516,7 +516,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     border-color: rgba(78,139,225,.42); box-shadow: 0 8px 24px rgba(46,105,190,.12), 0 0 20px rgba(104,164,245,.13);
   }
 }
-/* V25 — Built on craft: one-at-a-time Apple Dock bounce, never tilt the whole skill frame. */
+/* Built on craft: individual chip bounce and blue edge. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .skills .software-pill,
   .skills .skill-cloud > span {
@@ -572,7 +572,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
 }
 
 
-/* V26 — Start a conversation: craft-chip bounce and blue edge light. */
+/* Contact CTA hover treatment. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .contact .contact-cta {
     position: relative;
