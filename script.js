@@ -160,14 +160,23 @@ function softTick() {
 document.querySelectorAll("a,button").forEach(el => el.addEventListener("click", softTick));
 
 
-// Apple-style pointer movement: tiny, smooth tilt and a soft light that follows the cursor.
-// Applied to the hero video, all four portfolio visuals, and each package card.
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const pointerCards = document.querySelectorAll('.hero-video-frame, .project-visual, .package-card');
+// Apple-style pointer movement: subtle magnetic tilt with a soft spring return.
+// Covers the showreel, project/package cards, service rows, chips and key controls.
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const pointerCards = document.querySelectorAll(
+    '.hero-video-frame, .project-visual, .package-card, .project-info, ' +
+    '.software-pill, .skill-cloud span, .service-list > div, .stats-row > div, ' +
+    '.contact-cta, .round-link, .topbar nav a, .contact-links a'
+  );
   pointerCards.forEach((card) => {
-    const tiltLimit = card.classList.contains('hero-video-frame') ? 1.75 : card.classList.contains('project-visual') ? 2.35 : 2.15;
+    const tiltLimit = card.classList.contains('hero-video-frame') ? 1.15 :
+      card.classList.contains('project-visual') ? 1.7 :
+      card.classList.contains('package-card') ? 1.35 :
+      card.matches('.project-info') ? 1.05 : .65;
     const onPointerMove = (event) => {
       const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
       const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
       const rotateX = (0.5 - y) * tiltLimit * 2;
