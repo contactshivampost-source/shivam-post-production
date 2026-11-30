@@ -569,35 +569,23 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
 }
 
 
-/* V19 — deep dark-brown particle trails and four-corner burst. */
+/* V20 — dark espresso particle glyphs and silky magnetic trails. */
 body { isolation: isolate; }
 body > .ambient-particles {
-  opacity: .92;
+  opacity: .78;
   background-image:
-    radial-gradient(circle, rgba(63,32,15,.92) 0 1.4px, rgba(90,49,24,.22) 2px, transparent 5px),
-    radial-gradient(circle, rgba(88,47,20,.9) 0 1.8px, rgba(121,72,35,.18) 2.8px, transparent 6px),
-    radial-gradient(circle, rgba(54,27,12,.78) 0 1.2px, transparent 4px),
-    radial-gradient(circle, rgba(112,67,32,.9) 0 1.5px, rgba(96,53,23,.18) 2.5px, transparent 5.5px),
-    radial-gradient(circle, rgba(73,38,17,.82) 0 2px, transparent 5.5px);
-  background-size: 121px 133px, 173px 161px, 211px 197px, 157px 199px, 251px 229px;
-  animation: ambientDroplets 9s linear infinite;
-  filter: drop-shadow(0 0 7px rgba(83,43,18,.42));
+    radial-gradient(circle, rgba(48,23,10,.88) 0 1.4px, rgba(58,28,12,.2) 2px, transparent 5px),
+    radial-gradient(circle, rgba(67,32,14,.86) 0 1.8px, rgba(82,42,19,.16) 2.8px, transparent 6px),
+    radial-gradient(circle, rgba(39,18,8,.72) 0 1.2px, transparent 4px),
+    radial-gradient(circle, rgba(83,43,19,.82) 0 1.5px, rgba(72,34,13,.16) 2.5px, transparent 5.5px);
+  background-size: 143px 151px, 193px 181px, 239px 211px, 177px 229px;
+  animation: ambientDroplets 12s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(54,25,10,.32));
 }
 body > .particle-type-vfx {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 2;
-  pointer-events: none;
-  opacity: .94;
+  opacity: .96;
   mix-blend-mode: multiply;
-}
-body > header, body > main, body > footer { position: relative; z-index: 1; }
-@keyframes ambientDroplets {
-  0% { background-position: 0 0, 61px 83px, 137px 29px, 39px 161px, 201px 117px; }
-  50% { background-position: 74px 89px, -18px 15px, 188px 164px, 102px 42px, 119px 260px; }
-  100% { background-position: 148px 178px, -97px -53px, 239px 299px, 165px -77px, 37px 403px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body > .ambient-particles { animation: none; }
