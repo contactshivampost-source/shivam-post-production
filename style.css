@@ -567,3 +567,35 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .cursor-dot, .cursor-ring { display: none !important; }
 }
+
+
+/* V16 — soft floating bokeh droplets across the full page background. */
+body { isolation: isolate; }
+body > .ambient-particles {
+  position: fixed;
+  inset: -12vh -8vw;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .58;
+  background-image:
+    radial-gradient(circle, rgba(126,181,255,.42) 0 1px, rgba(126,181,255,.12) 2px, transparent 7px),
+    radial-gradient(circle, rgba(255,255,255,.96) 0 2px, rgba(174,211,255,.25) 4px, transparent 10px),
+    radial-gradient(circle, rgba(127,177,238,.26) 0 1.5px, transparent 8px),
+    radial-gradient(circle, rgba(255,255,255,.9) 0 1px, rgba(173,207,255,.2) 3px, transparent 8px),
+    radial-gradient(circle, rgba(183,213,255,.34) 0 2px, transparent 9px);
+  background-size: 173px 191px, 257px 233px, 311px 277px, 223px 307px, 367px 331px;
+  background-position: 0 0, 61px 83px, 137px 29px, 39px 161px, 201px 117px;
+  animation: ambientDroplets 38s linear infinite;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+}
+body > header, body > main, body > footer { position: relative; z-index: 1; }
+@keyframes ambientDroplets {
+  0% { background-position: 0 0, 61px 83px, 137px 29px, 39px 161px, 201px 117px; }
+  50% { background-position: 34px 95px, 18px 15px, 188px 164px, 102px 42px, 119px 260px; }
+  100% { background-position: 68px 190px, -25px -53px, 239px 299px, 165px -77px, 37px 403px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > .ambient-particles { animation: none; }
+}
