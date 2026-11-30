@@ -834,3 +834,38 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   .skills .software-pill,
   .skills .skill-cloud > span { transition: none !important; }
 }
+
+
+/* V26 — Start a conversation: craft-chip bounce and blue edge light. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .contact .contact-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transform: translate3d(0,0,0) scale(1);
+    transform-origin: center bottom;
+    transition: transform 420ms cubic-bezier(.2,1.65,.35,1),
+      box-shadow 260ms ease, filter 260ms ease !important;
+    will-change: transform;
+  }
+  .contact .contact-cta::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0; top: 0; bottom: 0; width: 4px;
+    border-radius: 40px 0 0 40px;
+    background: linear-gradient(180deg,#b9ddff,#fff 48%,#7dbbff);
+    box-shadow: 0 0 16px rgba(255,255,255,.9), 0 0 22px rgba(22,119,255,.85);
+    opacity: .65;
+    transition: opacity 220ms ease, width 220ms ease;
+  }
+  .contact .contact-cta:hover {
+    transform: translate3d(0,-7px,0) scale(1.045) !important;
+    box-shadow: 0 16px 38px rgba(20,119,248,.48), -5px 0 20px rgba(22,119,255,.22) !important;
+    filter: brightness(1.06);
+  }
+  .contact .contact-cta:hover::before { width: 5px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact .contact-cta { transition: none !important; }
+}
