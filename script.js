@@ -167,7 +167,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
   const pointerCards = document.querySelectorAll(
     '.hero-video-frame, .project-visual, .package-card, .project-info, ' +
     '.software-pill, .skill-cloud span, .service-list > div, .stats-row > div, ' +
-    '.contact-cta, .round-link, .topbar nav a, .contact-links a'
+    '.round-link, .topbar nav a, .contact-links a'
   );
   pointerCards.forEach((card) => {
     const tiltLimit = card.classList.contains('hero-video-frame') ? 1.15 :
