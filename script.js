@@ -7,7 +7,6 @@ const PROJECTS = {
 };
 const SOCIALS = { Instagram: "", YouTube: "", GitHub: "" };
 
-document.getElementById("year").textContent = new Date().getFullYear();
 
 // Add subtle staggered reveal to repeating rows that should enter one after another.
 const staggerSelectors = [
