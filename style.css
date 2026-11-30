@@ -412,3 +412,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
 @media (max-width: 520px) {
   .visual-doc-video { aspect-ratio: 16 / 9 !important; }
 }
+
+
+/* Project artwork cards: consistent 16:9 ratio on desktop and mobile. */
+.project-visual { aspect-ratio: 16 / 9 !important; }
