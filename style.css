@@ -778,3 +778,59 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     box-shadow: 0 8px 24px rgba(46,105,190,.12), 0 0 20px rgba(104,164,245,.13);
   }
 }
+
+
+/* V25 — Built on craft: one-at-a-time Apple Dock bounce, never tilt the whole skill frame. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skills .software-pill,
+  .skills .skill-cloud > span {
+    transform: translate3d(0,0,0) scale(1);
+    transform-origin: center bottom;
+    transition:
+      transform 420ms cubic-bezier(.2,1.65,.35,1),
+      box-shadow 260ms ease,
+      border-color 260ms ease,
+      background-color 260ms ease,
+      color 260ms ease !important;
+    will-change: transform;
+  }
+
+  .skills .software-pill.is-pointer-active,
+  .skills .skill-cloud > span.is-pointer-active,
+  .skills .software-pill:hover,
+  .skills .skill-cloud > span:hover {
+    transform: translate3d(0,-7px,0) scale(1.075) !important;
+    border-color: rgba(22,119,255,.52) !important;
+    box-shadow:
+      0 10px 22px rgba(22,119,255,.13),
+      -5px 0 18px rgba(22,119,255,.20),
+      inset 3px 0 0 rgba(22,119,255,.72) !important;
+  }
+
+  /* Restore the slim blue side-light on the small craft chips. */
+  .skills .skill-cloud > span::before {
+    inset: 0 auto 0 0 !important;
+    width: 3px;
+    border-radius: 30px 0 0 30px;
+    opacity: 0 !important;
+    background: linear-gradient(180deg, #8fc5ff, #1677ff 48%, #8fc5ff) !important;
+    box-shadow: 0 0 12px rgba(22,119,255,.72);
+    transition: opacity 220ms ease !important;
+  }
+  .skills .skill-cloud > span:hover::before,
+  .skills .skill-cloud > span.is-pointer-active::before {
+    opacity: 1 !important;
+  }
+
+  /* No card-wide rotation or zoom in this section. */
+  .skills .skills-intro,
+  .skills .skill-content,
+  .skills .skill-label,
+  .skills .skill-cloud {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills .software-pill,
+  .skills .skill-cloud > span { transition: none !important; }
+}
