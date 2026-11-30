@@ -741,3 +741,40 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   .skills .skill-cloud > span::after,
   .skills .service-list > div::after { animation: none !important; }
 }
+
+
+/* V24 — light is local to the single skill/service item under the pointer. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skills .software-pill::after,
+  .skills .skill-cloud > span::after,
+  .skills .service-list > div::after {
+    opacity: 0 !important;
+    animation-play-state: paused !important;
+  }
+
+  .skills .software-pill:hover::after,
+  .skills .software-pill.is-pointer-active::after,
+  .skills .skill-cloud > span:hover::after,
+  .skills .skill-cloud > span.is-pointer-active::after,
+  .skills .service-list > div:hover::after,
+  .skills .service-list > div.is-pointer-active::after {
+    opacity: .95 !important;
+    animation-play-state: running !important;
+    animation-duration: 1.65s !important;
+  }
+
+  .skills .software-pill:not(:hover):not(.is-pointer-active)::before,
+  .skills .skill-cloud > span:not(:hover):not(.is-pointer-active)::before,
+  .skills .service-list > div:not(:hover):not(.is-pointer-active)::before {
+    opacity: 0 !important;
+  }
+
+  .skills .software-pill:hover,
+  .skills .software-pill.is-pointer-active,
+  .skills .skill-cloud > span:hover,
+  .skills .skill-cloud > span.is-pointer-active,
+  .skills .service-list > div:hover,
+  .skills .service-list > div.is-pointer-active {
+    box-shadow: 0 8px 24px rgba(46,105,190,.12), 0 0 20px rgba(104,164,245,.13);
+  }
+}
