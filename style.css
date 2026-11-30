@@ -605,3 +605,17 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
 @media (prefers-reduced-motion: reduce) {
   .contact .contact-cta { transition: none !important; }
 }
+
+
+/* Final accessibility polish: clear keyboard focus without changing the visual layout. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 4px;
+}
+.menu-toggle:focus-visible,
+.dialog-close:focus-visible {
+  border-radius: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
