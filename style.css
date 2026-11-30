@@ -569,7 +569,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
 }
 
 
-/* V16 — soft floating bokeh droplets across the full page background. */
+/* V17 — warm bronze micro-droplets, crisp edges and restrained glow. */
 body { isolation: isolate; }
 body > .ambient-particles {
   position: fixed;
@@ -577,13 +577,13 @@ body > .ambient-particles {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: .58;
+  opacity: .72;
   background-image:
-    radial-gradient(circle, rgba(126,181,255,.42) 0 1px, rgba(126,181,255,.12) 2px, transparent 7px),
-    radial-gradient(circle, rgba(255,255,255,.96) 0 2px, rgba(174,211,255,.25) 4px, transparent 10px),
-    radial-gradient(circle, rgba(127,177,238,.26) 0 1.5px, transparent 8px),
-    radial-gradient(circle, rgba(255,255,255,.9) 0 1px, rgba(173,207,255,.2) 3px, transparent 8px),
-    radial-gradient(circle, rgba(183,213,255,.34) 0 2px, transparent 9px);
+    radial-gradient(circle, rgba(151,103,55,.66) 0 1.2px, rgba(151,103,55,.08) 1.8px, transparent 3.8px),
+    radial-gradient(circle, rgba(190,143,91,.52) 0 1.6px, rgba(190,143,91,.06) 2.2px, transparent 4.2px),
+    radial-gradient(circle, rgba(119,81,45,.48) 0 1px, transparent 2.8px),
+    radial-gradient(circle, rgba(205,164,113,.58) 0 1.3px, rgba(205,164,113,.06) 2px, transparent 3.6px),
+    radial-gradient(circle, rgba(145,101,58,.42) 0 1.8px, transparent 4px);
   background-size: 173px 191px, 257px 233px, 311px 277px, 223px 307px, 367px 331px;
   background-position: 0 0, 61px 83px, 137px 29px, 39px 161px, 201px 117px;
   animation: ambientDroplets 38s linear infinite;
