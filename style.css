@@ -909,3 +909,76 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     border-radius: 15px !important;
   }
 }
+
+
+/* Definitive Talking Head frame reset: no uneven edge or inherited card effects. */
+.project-visual.project-visual.visual-talking {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  isolation: isolate !important;
+}
+.project-visual.project-visual.visual-talking::before,
+.project-visual.project-visual.visual-talking::after {
+  content: none !important;
+  display: none !important;
+}
+.project-visual.project-visual.visual-talking .card-orbit-light,
+.project-visual.project-visual.visual-talking .visual-number,
+.project-visual.project-visual.visual-talking .project-play {
+  display: none !important;
+}
+.project-visual.project-visual.visual-talking .talking-head-player {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  transform: none !important;
+}
+.project-visual.project-visual.visual-talking .talking-head-player iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.project-visual.project-visual.visual-talking .visual-meta {
+  position: absolute !important;
+  z-index: 5 !important;
+  left: 20px !important;
+  bottom: 18px !important;
+  display: block !important;
+  color: #fff !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.75) !important;
+  pointer-events: none !important;
+}
+@media (max-width: 520px) {
+  .project-visual.project-visual.visual-talking {
+    border-radius: 15px !important;
+  }
+}
