@@ -800,3 +800,58 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     border-radius: 15px !important;
   }
 }
+
+
+/* Talking Head: square corners, even black frame, native video proportions. */
+.project-visual.visual-talking {
+  position: relative;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  padding: 0 !important;
+  border: 2px solid #000 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+.project-visual.visual-talking .talking-head-player {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+.project-visual.visual-talking .talking-head-player iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  object-fit: contain !important;
+}
+.project-visual.visual-talking .visual-meta {
+  position: absolute;
+  z-index: 6;
+  left: 20px;
+  bottom: 18px;
+  display: block !important;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .75);
+  pointer-events: none;
+}
