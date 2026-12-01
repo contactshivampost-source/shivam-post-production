@@ -855,3 +855,25 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   text-shadow: 0 1px 5px rgba(0, 0, 0, .75);
   pointer-events: none;
 }
+
+/* Restore the original rounded Talking Head card while keeping the even 0.5px black border. */
+.project-visual.visual-talking {
+  border: 0.5px solid #000 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+.project-visual.visual-talking .talking-head-player {
+  border-radius: inherit !important;
+  overflow: hidden !important;
+}
+.project-visual.visual-talking .talking-head-player iframe {
+  border: 0 !important;
+  border-radius: inherit !important;
+  transform: none !important;
+}
+@media (max-width: 520px) {
+  .project-visual.visual-talking {
+    border-radius: 15px !important;
+  }
+}
