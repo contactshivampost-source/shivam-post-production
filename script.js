@@ -2,7 +2,7 @@
 const PROJECTS = {
   documentary: { title: "Documentary Editing", description: "A preview of documentary storytelling. The final project video will be added here when ready.", url: "" },
   retention: { title: "Retention-Based Editing", description: "A high-retention edit built around hooks, rhythm and visual pacing. Add your final video URL in script.js when ready.", url: "" },
-  podcast: { title: "Podcast Editing", description: "A polished conversation edit with clean pacing and audio. Add your final video URL in script.js when ready.", url: "" },
+  podcast: { title: "Podcast Editing", description: "A polished conversation edit with clean pacing and audio.", url: "https://youtu.be/KyHpwgkeVx0" },
   talkinghead: { title: "Talking-Head Editing", description: "Creator-focused editing with clear structure and supporting motion. Add your final video URL in script.js when ready.", url: "" }
 };
 const SOCIALS = { Instagram: "", YouTube: "", LinkedIn: "" };
