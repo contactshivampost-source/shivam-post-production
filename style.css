@@ -620,7 +620,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   html { scroll-behavior: auto; }
 }
 
-/* The moved showreel fills the existing talking-head project card. */
+/* The talking-head video fills its card edge-to-edge without letterboxing. */
 .talking-head-player {
   position: absolute !important;
   inset: 0;
@@ -628,4 +628,16 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   height: 100%;
   aspect-ratio: auto;
   border-radius: inherit;
+}
+.talking-head-player iframe {
+  width: 131.6%;
+  height: 100%;
+  left: -15.8%;
+  transform: none;
+}
+@media (max-width: 800px) {
+  .talking-head-player iframe { width: 127%; left: -13.5%; }
+}
+@media (max-width: 520px) {
+  .talking-head-player iframe { width: 158.6%; left: -29.3%; }
 }
