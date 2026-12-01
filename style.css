@@ -1097,3 +1097,64 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   object-fit: contain !important;
   object-position: center !important;
 }
+
+/* FINAL MEDIA CARD STANDARD
+   All featured and selected-work cards use one 16:9 frame on desktop and mobile.
+   Video elements fill that frame without CSS zoom, crop, or distortion. */
+.hero-video-frame,
+.project-visual {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.hero-video-frame > .custom-player,
+.project-visual > .custom-player,
+.hero-video-frame .custom-player,
+.project-visual .custom-player {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+}
+
+.hero-video-frame iframe,
+.project-visual iframe,
+.hero-video-frame video,
+.project-visual video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  transform: none !important;
+}
+
+.hero-video-frame video,
+.project-visual video {
+  object-fit: contain !important;
+  object-position: center !important;
+}
