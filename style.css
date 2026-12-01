@@ -1158,3 +1158,78 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   object-fit: contain !important;
   object-position: center !important;
 }
+
+
+/* LOCK EVERY MEDIA CARD TO A TRUE 16:9 OUTER FRAME (desktop + mobile). */
+.hero-video-frame,
+.work .project .project-visual,
+.project .project-visual {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* Keep embedded players exactly inside the locked 16:9 frame. */
+.hero-video-frame > iframe,
+.work .project .project-visual > iframe,
+.project .project-visual > iframe,
+.hero-video-frame > .custom-player,
+.work .project .project-visual > .custom-player,
+.project .project-visual > .custom-player,
+.hero-video-frame .talking-head-player,
+.project .project-visual .talking-head-player {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+}
+
+.hero-video-frame iframe,
+.work .project .project-visual iframe,
+.project .project-visual iframe,
+.hero-video-frame video,
+.work .project .project-visual video,
+.project .project-visual video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  transform: none !important;
+}
+
+@media (max-width: 800px) {
+  .work .project .project-visual,
+  .project .project-visual {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+@media (max-width: 520px) {
+  .work .project .project-visual,
+  .project .project-visual {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
