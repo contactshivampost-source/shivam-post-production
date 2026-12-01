@@ -654,3 +654,103 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   border: 0;
   transform: none !important;
 }
+
+
+/* Final layout correction: keep the hero card, remove only its video. */
+.hero-media .hero-video-frame.hero-card-empty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  border: 1px solid #d9e0e8;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 72% 28%, rgba(91, 151, 224, .20), transparent 38%),
+    linear-gradient(135deg, #f8fafc 0%, #e9eef5 52%, #f6f8fb 100%);
+  box-shadow: 0 18px 55px rgba(18, 30, 48, .10);
+}
+.hero-card-empty .hero-card-glow {
+  position: absolute;
+  width: 42%;
+  aspect-ratio: 1;
+  right: 10%;
+  top: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.75), rgba(115,164,220,.10) 58%, transparent 72%);
+  pointer-events: none;
+}
+
+/* Talking Head card: same-position project card, exact 16:9, even black outline. */
+.project-visual.visual-talking {
+  position: relative;
+  aspect-ratio: 16 / 9 !important;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #111;
+  border-radius: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #000;
+}
+.project-visual.visual-talking .talking-head-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #000;
+}
+.project-visual.visual-talking .talking-head-player iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform: none !important;
+  object-fit: contain;
+}
+.project-visual.visual-talking .visual-number {
+  position: absolute;
+  z-index: 4;
+  top: 18px;
+  left: 20px;
+  color: rgba(255,255,255,.75);
+  font: 600 11px Manrope, sans-serif;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+.project-visual.visual-talking .visual-meta {
+  z-index: 4;
+  left: 20px;
+  bottom: 18px;
+  color: rgba(255,255,255,.82);
+  text-shadow: 0 1px 5px rgba(0,0,0,.65);
+  pointer-events: none;
+}
+.project-visual.visual-talking .project-play {
+  z-index: 5;
+}
+@media (max-width: 800px) {
+  .project-visual.visual-talking {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
+@media (max-width: 520px) {
+  .project-visual.visual-talking {
+    aspect-ratio: 16 / 9 !important;
+    border-radius: 15px;
+  }
+  .hero-media .hero-video-frame.hero-card-empty {
+    border-radius: 14px;
+  }
+}
