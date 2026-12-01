@@ -754,3 +754,49 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     border-radius: 14px;
   }
 }
+
+
+/* Final polish: uniform Talking Head frame and restored card label. */
+.project-visual.visual-talking {
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  border: 2px solid #111 !important;
+  border-radius: 20px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  overflow: hidden !important;
+  background: #000;
+}
+.project-visual.visual-talking::before,
+.project-visual.visual-talking::after {
+  box-shadow: none !important;
+}
+.project-visual.visual-talking .talking-head-player,
+.project-visual.visual-talking .talking-head-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.project-visual.visual-talking .visual-meta {
+  position: absolute;
+  z-index: 6;
+  left: 20px;
+  bottom: 18px;
+  display: block !important;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .75);
+  letter-spacing: .08em;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .project-visual.visual-talking {
+    border-radius: 15px !important;
+  }
+}
