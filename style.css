@@ -1031,3 +1031,69 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   object-fit: contain;
   object-position: center;
 }
+
+
+/* Definitive universal 16:9 media-card system: preserve full video frame without crop or stretch. */
+/* Every featured/project media card keeps the same 16:9 outer frame on all screens. */
+.hero-video-frame,
+.project-visual {
+  position: relative !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  box-sizing: border-box;
+  overflow: hidden !important;
+}
+
+/* Any player wrapper added inside these cards fills the card exactly. */
+.hero-video-frame .custom-player,
+.project-visual .custom-player {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  max-height: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  aspect-ratio: auto !important;
+  transform: none !important;
+}
+
+/* Iframes fill the 16:9 player window; no CSS zoom, crop, or distortion. */
+.hero-video-frame iframe,
+.project-visual iframe,
+.hero-video-frame .custom-player iframe,
+.project-visual .custom-player iframe,
+.hero-video-frame video,
+.project-visual video,
+.hero-video-frame .custom-player video,
+.project-visual .custom-player video {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  transform: none !important;
+}
+
+/* Native video preserves its full picture if its source is not 16:9. */
+.hero-video-frame video,
+.project-visual video,
+.hero-video-frame .custom-player video,
+.project-visual .custom-player video {
+  object-fit: contain !important;
+  object-position: center !important;
+}
