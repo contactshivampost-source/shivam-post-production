@@ -620,63 +620,22 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   html { scroll-behavior: auto; }
 }
 
-/* The talking-head video fills its card edge-to-edge without letterboxing. */
+/* Talking Head video at its normal 16:9 size — no zoom or crop. */
 .talking-head-player {
   position: absolute !important;
   inset: 0;
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
-  border-radius: inherit;
-}
-.talking-head-player iframe {
-  width: 131.6%;
-  height: 100%;
-  left: -15.8%;
-  transform: none;
-}
-@media (max-width: 800px) {
-  .talking-head-player iframe { width: 127%; left: -13.5%; }
-}
-@media (max-width: 520px) {
-  .talking-head-player iframe { width: 158.6%; left: -29.3%; }
-}
-
-
-/* Keep the large hero card in place, but leave it video-free. */
-.hero-video-frame {
-  aspect-ratio: 16 / 9;
-  min-height: 220px;
-  background: radial-gradient(ellipse at 72% 28%, #dcecff 0%, transparent 38%),
-              linear-gradient(135deg, #e7edf5 0%, #d6e0ed 48%, #c5d3e3 100%);
-}
-
-/* Crop the embedded video to cover the Talking Head card, hiding source/player bars. */
-.talking-head-player {
   overflow: hidden;
+  border-radius: inherit;
   background: #0b1018;
 }
 .talking-head-player iframe {
-  width: 131.6%;
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  left: -15.8%;
-  top: 0;
-  transform: scale(1.14);
-  transform-origin: center center;
-}
-@media (max-width: 800px) {
-  .talking-head-player iframe {
-    width: 127%;
-    height: 100%;
-    left: -13.5%;
-    transform: scale(1.16);
-  }
-}
-@media (max-width: 520px) {
-  .talking-head-player iframe {
-    width: 158.6%;
-    height: 100%;
-    left: -29.3%;
-    transform: scale(1.18);
-  }
+  border: 0;
+  transform: none !important;
 }
