@@ -812,7 +812,7 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   min-height: 0 !important;
   aspect-ratio: 16 / 9 !important;
   padding: 0 !important;
-  border: 2px solid #000 !important;
+  border: 0.5px solid #000 !important;
   border-radius: 0 !important;
   outline: none !important;
   box-shadow: none !important;
