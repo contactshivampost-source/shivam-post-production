@@ -620,18 +620,33 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
   html { scroll-behavior: auto; }
 }
 
-/* Talking Head video at its normal 16:9 size — no zoom or crop. */
-.talking-head-player {
-  position: absolute !important;
+
+
+
+/* Talking Head: true 16:9 fit, no zoom/crop, only a thin dark edge. */
+.project-visual.visual-talking {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid #111;
+  box-sizing: border-box;
+}
+.project-visual.visual-talking .card-orbit-light,
+.project-visual.visual-talking .visual-number,
+.project-visual.visual-talking .visual-meta,
+.project-visual.visual-talking .project-play {
+  display: none !important;
+}
+.project-visual.visual-talking .talking-head-player {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  aspect-ratio: auto;
-  overflow: hidden;
+  aspect-ratio: 16 / 9;
   border-radius: inherit;
-  background: #0b1018;
+  overflow: hidden;
+  background: #000;
 }
-.talking-head-player iframe {
+.project-visual.visual-talking .talking-head-player iframe {
   position: absolute;
   inset: 0;
   width: 100%;
