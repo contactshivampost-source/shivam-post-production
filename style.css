@@ -982,3 +982,52 @@ body { color: var(--v9-ink); text-rendering: optimizeLegibility; -webkit-font-sm
     border-radius: 15px !important;
   }
 }
+
+
+/* Universal video-fit rules: apply to every current and future media card.
+   Preserve each card's existing size, position, radius and layout. */
+.hero-video-frame,
+.project-visual {
+  overflow: hidden;
+}
+.hero-video-frame .custom-player,
+.project-visual .custom-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: transparent;
+}
+.hero-video-frame iframe,
+.project-visual iframe,
+.hero-video-frame video,
+.project-visual video,
+.hero-video-frame .custom-player iframe,
+.project-visual .custom-player iframe,
+.hero-video-frame .custom-player video,
+.project-visual .custom-player video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  transform: none;
+}
+.hero-video-frame video,
+.project-visual video,
+.hero-video-frame .custom-player video,
+.project-visual .custom-player video {
+  object-fit: contain;
+  object-position: center;
+}
